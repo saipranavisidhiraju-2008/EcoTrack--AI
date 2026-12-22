@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="EcoTrack AI — Track Your Carbon. Protect Our Planet. Personal carbon footprint tracker for transportation, food, electricity, and waste with AI-powered reduction insights." />
+  <title>EcoTrack AI — Personal Carbon Footprint Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%2316a34a'/%3E%3Cpath d='M32 50c12 0 18-10 18-24-12 0-20 5-24 14-2-4-7-8-14-8 0 11 6 18 20 18Z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Backdrop (mobile) -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+            <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>EcoTrack AI</h1>
+          <p>Track Your Carbon. Protect Our Planet.</p>
+        </div>
+        <button class="sidebar-close-btn" id="sidebarCloseBtn" type="button" aria-label="Close navigation"></button>
+      </div>
+
+      <nav class="sidebar-nav" id="sidebarNav">
+        <div>
+          <div class="nav-section-label">Overview</div>
+          <div class="nav-list">
+            <button type="button" class="nav-item active" data-view="dashboard">
+              <span class="nav-icon" data-icon="dashboard"></span>
+              <span>Dashboard</span>
+            </button>
+            <button type="button" class="nav-item" data-view="ai">
+              <span class="nav-icon" data-icon="sparkles"></span>
+              <span>AI Carbon Analysis</span>
+              <span class="nav-badge">AI</span>
+            </button>
+            <button type="button" class="nav-item" data-view="reports">
+              <span class="nav-icon" data-icon="chart"></span>
+              <span>Reports &amp; Analytics</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="nav-section-label">Carbon Trackers</div>
+          <div class="nav-list">
+            <button type="button" class="nav-item" data-view="transport">
+              <span class="nav-icon" data-icon="car"></span>
+              <span>Transportation</span>
+            </button>
+            <button type="button" class="nav-item" data-view="food">
+              <span class="nav-icon" data-icon="food"></span>
+              <span>Food &amp; Food Waste</span>
+            </button>
+            <button type="button" class="nav-item" data-view="electricity">
+              <span class="nav-icon" data-icon="bolt"></span>
+              <span>Electricity</span>
+            </button>
+            <button type="button" class="nav-item" data-view="waste">
+              <span class="nav-icon" data-icon="recycle"></span>
+              <span>Waste</span>
+            </button>
+          </div>
+        </div>
+
+        <div>
+          <div class="nav-section-label">Records &amp; Tips</div>
+          <div class="nav-list">
+            <button type="button" class="nav-item" data-view="history">
+              <span class="nav-icon" data-icon="history"></span>
+              <span>Activity History</span>
+              <span class="nav-badge subtle" id="navHistoryCount">0</span>
+            </button>
+            <button type="button" class="nav-item" data-view="tips">
+              <span class="nav-icon" data-icon="bulb"></span>
+              <span>Eco Recommendations</span>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="goal-mini-card" id="sidebarGoalCard">
+          <div class="goal-mini-head">
+            <span>Today's Carbon Goal</span>
+            <button type="button" id="editGoalMiniBtn" style="font-size:0.72rem;color:#15803d;font-weight:700;text-decoration:underline;">Edit</button>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebarGoalBar" style="width: 0%"></div>
+          </div>
+          <div class="goal-mini-value">
+            <span id="sidebarGoalUsed">0.0 kg</span>
+            <span id="sidebarGoalTarget">of 10.0 kg</span>
+          </div>
+        </div>
+
+        <button type="button" class="sidebar-factors-btn" id="openFactorsBtn">
+          <span style="width:15px;height:15px;display:flex;" data-icon="book"></span>
+          <span>Emission Factors Guide</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="menu-toggle" id="menuToggleBtn" aria-label="Open menu"></button>
+          <div class="page-heading">
+            <h2 id="topbarTitle">Dashboard</h2>
+            <p id="topbarSubtitle">Your daily carbon footprint overview and eco insights</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="eco-status-pill" id="ecoStatusPill" title="Today's status vs daily goal">
+            <span class="eco-status-dot" id="ecoStatusDot"></span>
+            <span class="status-text" id="ecoStatusText">On Track</span>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm no-print" id="openFactorsTopBtn" title="View documented emission factors">
+            <span style="width:16px;height:16px;display:flex;" data-icon="book"></span>
+            <span class="topbar-cta-label">Factors</span>
+          </button>
+          <button type="button" class="btn btn-primary btn-sm no-print" id="quickAddTopBtn">
+            <span style="width:16px;height:16px;display:flex;" data-icon="plus"></span>
+            <span class="topbar-cta-label">Log Activity</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="content-wrapper">
+        <!-- View containers dynamically rendered by js/app.js -->
+        <section class="view-section active" id="view-dashboard" aria-label="Dashboard"></section>
+        <section class="view-section" id="view-transport" aria-label="Transportation Tracker"></section>
+        <section class="view-section" id="view-food" aria-label="Food Tracker"></section>
+        <section class="view-section" id="view-electricity" aria-label="Electricity Tracker"></section>
+        <section class="view-section" id="view-waste" aria-label="Waste Tracker"></section>
+        <section class="view-section" id="view-ai" aria-label="AI Carbon Analysis"></section>
+        <section class="view-section" id="view-reports" aria-label="Reports and Analytics"></section>
+        <section class="view-section" id="view-history" aria-label="Activity History"></section>
+        <section class="view-section" id="view-tips" aria-label="Eco-Friendly Recommendations"></section>
+      </main>
+    </div>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+      <button type="button" class="mobile-nav-btn active" data-view="dashboard">
+        <span data-icon="dashboard"></span>
+        <span>Home</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-view="transport">
+        <span data-icon="plus"></span>
+        <span>Track</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-view="ai">
+        <span data-icon="sparkles"></span>
+        <span>AI</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-view="reports">
+        <span data-icon="chart"></span>
+        <span>Reports</span>
+      </button>
+      <button type="button" class="mobile-nav-btn" data-view="history">
+        <span data-icon="history"></span>
+        <span>History</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Shared Modal Overlay -->
+  <div class="modal-overlay" id="appModalOverlay" role="dialog" aria-modal="true" aria-labelledby="appModalTitle">
+    <div class="modal" id="appModal">
+      <div class="modal-header">
+        <h3 id="appModalTitle">Modal</h3>
+        <button type="button" class="btn btn-ghost btn-icon" data-close-modal aria-label="Close modal" id="modalCloseBtn"></button>
+      </div>
+      <div class="modal-body" id="appModalBody"></div>
+      <div class="modal-footer" id="appModalFooter"></div>
+    </div>
+  </div>
+
+  <!-- Scripts (ordered by dependency) -->
+  <script src="js/factors.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/tips.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/ai-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

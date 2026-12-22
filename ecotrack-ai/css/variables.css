@@ -1,0 +1,97 @@
+/* ==========================================================================
+   EcoTrack AI — Design Tokens & Nature-Inspired Theme
+   ========================================================================== */
+
+:root {
+  /* Brand Greens */
+  --green-950: #052e16;
+  --green-900: #14532d;
+  --green-800: #166534;
+  --green-700: #15803d;
+  --green-600: #16a34a;
+  --green-500: #22c55e;
+  --green-400: #4ade80;
+  --green-300: #86efac;
+  --green-200: #bbf7d0;
+  --green-100: #dcfce7;
+  --green-50: #f0fdf4;
+
+  /* Neutrals (soft nature-tinted whites & slates) */
+  --bg-canvas: #f4f9f5;
+  --bg-canvas-subtle: #edf5ef;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f8fbf9;
+  --bg-surface-hover: #f1f8f3;
+
+  --border-subtle: #e2ede5;
+  --border-default: #d0e1d5;
+  --border-strong: #b4cdb9;
+
+  --text-primary: #102418;
+  --text-secondary: #3c5446;
+  --text-muted: #647d6e;
+  --text-inverse: #ffffff;
+
+  /* Semantic & Category Colors (harmonious nature palette) */
+  --cat-transport: #0284c7;      /* Sky blue */
+  --cat-transport-soft: #e0f2fe;
+  --cat-transport-dark: #0369a1;
+
+  --cat-food: #d97706;           /* Warm harvest amber */
+  --cat-food-soft: #fef3c7;
+  --cat-food-dark: #b45309;
+
+  --cat-electricity: #7c3aed;    /* Soft dusk violet */
+  --cat-electricity-soft: #ede9fe;
+  --cat-electricity-dark: #6d28d9;
+
+  --cat-waste: #0d9488;          /* Earthy teal */
+  --cat-waste-soft: #ccfbf1;
+  --cat-waste-dark: #0f766e;
+
+  /* Status Colors */
+  --status-success: #16a34a;
+  --status-success-bg: #dcfce7;
+  --status-warning: #d97706;
+  --status-warning-bg: #fef3c7;
+  --status-danger: #dc2626;
+  --status-danger-bg: #fee2e2;
+  --status-info: #0284c7;
+  --status-info-bg: #e0f2fe;
+
+  /* Gradients */
+  --gradient-hero: linear-gradient(135deg, #14532d 0%, #15803d 52%, #10b981 100%);
+  --gradient-primary: linear-gradient(135deg, #16a34a 0%, #0d9488 100%);
+  --gradient-soft: linear-gradient(135deg, #f0fdf4 0%, #ecfdf5 50%, #f0f9ff 100%);
+  --gradient-ai: linear-gradient(135deg, #064e3b 0%, #0f766e 55%, #0284c7 100%);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Layout */
+  --sidebar-width: 264px;
+  --topbar-height: 70px;
+  --mobile-nav-height: 68px;
+  --content-max-width: 1360px;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 2px rgba(16, 36, 24, 0.04);
+  --shadow-sm: 0 2px 8px rgba(16, 36, 24, 0.05), 0 1px 2px rgba(16, 36, 24, 0.03);
+  --shadow-md: 0 8px 24px rgba(16, 36, 24, 0.07), 0 2px 6px rgba(16, 36, 24, 0.04);
+  --shadow-lg: 0 18px 40px rgba(16, 36, 24, 0.12), 0 4px 12px rgba(16, 36, 24, 0.05);
+  --shadow-green: 0 8px 20px rgba(22, 163, 74, 0.24);
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 150ms var(--ease-out);
+  --transition-base: 240ms var(--ease-out);
+}
